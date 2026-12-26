@@ -1,0 +1,60 @@
+{"created_at":"2026-06-01T09:00:00Z","job_id":"JOB-001","preferred_skills":["pytorch ","NLP"],"required_skills":["docker ","FastAPI","py"],"title":"Applied AI Engineer"}
+{"created_at":"2026-07-27T19:07:41Z","job_id":"JOB-002","preferred_skills":["PostgreSQL","git ","ml"],"required_skills":["Python 3","Docker","K8s"],"title":"MLOps Engineer"}
+{"created_at":"2026-09-11T19:15:15Z","job_id":"JOB-003","preferred_skills":["scikit-learn ","GitHub","AWS"],"required_skills":["Natural Language Processing","pytorch ","ml"],"title":"NLP Engineer"}
+{"created_at":"2026-07-21T00:52:22Z","job_id":"JOB-004","preferred_skills":["PyTorch","sql ","docker "],"required_skills":["scikit-learn ","Machine Learning","PANDAS"," PYTHON"],"title":"Junior ML Engineer"}
+{"created_at":"2026-07-17T16:09:45Z","job_id":"JOB-005","preferred_skills":["git ","nlp ","data analytics "],"required_skills":["py","sklearn","pandas "],"title":"Data Scientist"}
+{"created_at":"2026-10-12T16:47:31Z","job_id":"JOB-006","preferred_skills":["fast api","Git","ML"],"required_skills":["DOCKER","k8s ","python "],"title":"MLOps Engineer"}
+{"created_at":"2026-10-27T15:11:08Z","job_id":"JOB-007","preferred_skills":["ts "],"required_skills":["js ","git ","node "],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-10-27T01:15:46Z","job_id":"JOB-008","preferred_skills":["GitHub"],"required_skills":["DOCKER","py","K8s","aws "],"title":"MLOps Engineer"}
+{"created_at":"2026-06-27T00:53:20Z","job_id":"JOB-009","preferred_skills":["Scikit Learn"],"required_skills":["sql","Analytics","PANDAS"],"title":"Data Analyst"}
+{"created_at":"2026-06-07T06:12:02Z","job_id":"JOB-010","preferred_skills":["PyTorch"],"required_skills":["docker ","Machine Learning"," PYTHON","fast api"],"title":"Applied AI Engineer"}
+{"created_at":"2026-08-28T20:18:50Z","job_id":"JOB-011","preferred_skills":["scikit-learn","GitHub","PGSQL"],"required_skills":["sql ","data analytics ","pandas "],"title":"Data Analyst"}
+{"created_at":"2026-09-09T17:19:46Z","job_id":"JOB-012","preferred_skills":["TypeScript","Postgres"],"required_skills":["Javascript","React","GitHub","node "],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-07-28T04:05:43Z","job_id":"JOB-013","preferred_skills":["k8s "],"required_skills":["SQL","fastapi ","Postgres","Python 3"],"title":"Backend Python Developer"}
+{"created_at":"2026-08-27T13:16:49Z","job_id":"JOB-014","preferred_skills":["ML","fast api"],"required_skills":["Python","AWS","K8s"],"title":"MLOps Engineer"}
+{"created_at":"2026-10-16T03:15:18Z","job_id":"JOB-015","preferred_skills":["scikit-learn "],"required_skills":["pytorch ","machine learning ","Python","nlp "],"title":"NLP Engineer"}
+{"created_at":"2026-07-05T17:34:46Z","job_id":"JOB-016","preferred_skills":["pytorch ","k8s ","Natural Language Processing"],"required_skills":["DOCKER","Python","fast api","machine learning "],"title":"Applied AI Engineer"}
+{"created_at":"2026-06-03T08:53:32Z","job_id":"JOB-017","preferred_skills":["GitHub"],"required_skills":["Python 3","sql","PGSQL"],"title":"Backend Python Developer"}
+{"created_at":"2026-09-25T17:52:20Z","job_id":"JOB-018","preferred_skills":["GitHub","sql "],"required_skills":["Machine Learning","python ","PANDAS","Scikit Learn"],"title":"Junior ML Engineer"}
+{"created_at":"2026-06-07T07:08:40Z","job_id":"JOB-019","preferred_skills":["NLP"],"required_skills":["machine learning "," PYTHON","Pandas"],"title":"Junior ML Engineer"}
+{"created_at":"2026-06-07T23:01:36Z","job_id":"JOB-020","preferred_skills":["git ","Docker"],"required_skills":["NLP"," PYTHON","machine learning ","pytorch "],"title":"NLP Engineer"}
+{"created_at":"2026-08-03T22:13:22Z","job_id":"JOB-021","preferred_skills":["Pytorch"],"required_skills":["scikit-learn ","PANDAS","python "],"title":"Data Scientist"}
+{"created_at":"2026-07-21T10:06:12Z","job_id":"JOB-022","preferred_skills":["GitHub","PGSQL","scikit-learn "],"required_skills":["SQL queries","Data Analysis","PANDAS"],"title":"Data Analyst"}
+{"created_at":"2026-06-23T22:53:06Z","job_id":"JOB-023","preferred_skills":["Git"],"required_skills":["Docker","K8s","aws "],"title":"MLOps Engineer"}
+{"created_at":"2026-10-03T09:29:51Z","job_id":"JOB-024","preferred_skills":["PostgreSQL"," PYTHON"],"required_skills":["Pandas","SQL queries","data analytics "],"title":"Data Analyst"}
+{"created_at":"2026-07-08T16:10:41Z","job_id":"JOB-025","preferred_skills":["docker ","Kubernetes"],"required_skills":[" PYTHON","SQL queries","fastapi ","PGSQL"],"title":"Backend Python Developer"}
+{"created_at":"2026-09-10T04:22:38Z","job_id":"JOB-026","preferred_skills":["aws ","nlp "],"required_skills":["machine learning ","fastapi ","DOCKER"," PYTHON"],"title":"Applied AI Engineer"}
+{"created_at":"2026-06-07T01:16:38Z","job_id":"JOB-027","preferred_skills":["PyTorch"],"required_skills":["Scikit Learn","ml","py"],"title":"Junior ML Engineer"}
+{"created_at":"2026-06-17T20:30:25Z","job_id":"JOB-028","preferred_skills":["ml","pytorch ","NLP"],"required_skills":["Python 3","Pandas","Scikit Learn"],"title":"Data Scientist"}
+{"created_at":"2026-08-26T04:08:13Z","job_id":"JOB-029","preferred_skills":["DOCKER"],"required_skills":["py","FastAPI","sql"],"title":"Backend Python Developer"}
+{"created_at":"2026-11-07T15:26:35Z","job_id":"JOB-030","preferred_skills":["Pytorch","NLP"],"required_skills":["fastapi ","ML","Docker"],"title":"Applied AI Engineer"}
+{"created_at":"2026-06-09T23:01:36Z","job_id":"JOB-031","preferred_skills":["git ","FastAPI","postgres "],"required_skills":["Python","aws ","DOCKER","k8s "],"title":"MLOps Engineer"}
+{"created_at":"2026-10-09T07:39:53Z","job_id":"JOB-032","preferred_skills":["Git","postgres "],"required_skills":["SQL","data analytics ","Pandas"],"title":"Data Analyst"}
+{"created_at":"2026-10-15T18:31:34Z","job_id":"JOB-033","preferred_skills":["Docker","git ","Scikit Learn"],"required_skills":[" PYTHON","ML","NLP"],"title":"NLP Engineer"}
+{"created_at":"2026-06-11T10:43:32Z","job_id":"JOB-034","preferred_skills":["Git","ml","fastapi "],"required_skills":["Docker","Python 3","Amazon Web Services"],"title":"MLOps Engineer"}
+{"created_at":"2026-08-30T22:19:26Z","job_id":"JOB-035","preferred_skills":["PGSQL","TS","Docker"],"required_skills":["React","Javascript","git ","node "],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-06-06T21:02:27Z","job_id":"JOB-036","preferred_skills":["Amazon Web Services","K8s"],"required_skills":["FastAPI","ml","Python","docker "],"title":"Applied AI Engineer"}
+{"created_at":"2026-09-16T23:50:46Z","job_id":"JOB-037","preferred_skills":["Natural Language Processing","PGSQL"],"required_skills":["fastapi ","Docker"," PYTHON","ml"],"title":"Applied AI Engineer"}
+{"created_at":"2026-07-11T10:27:36Z","job_id":"JOB-038","preferred_skills":["py","postgres "],"required_skills":["Analytics","sql","pandas "],"title":"Data Analyst"}
+{"created_at":"2026-08-03T04:22:18Z","job_id":"JOB-039","preferred_skills":["sklearn"],"required_skills":["Analytics","SQL","pandas "],"title":"Data Analyst"}
+{"created_at":"2026-10-07T04:35:26Z","job_id":"JOB-040","preferred_skills":["k8s ","GitHub"],"required_skills":["Python","PostgreSQL","sql ","FastAPI"],"title":"Backend Python Developer"}
+{"created_at":"2026-07-08T23:52:21Z","job_id":"JOB-041","preferred_skills":["docker ","GitHub"],"required_skills":["ML","PANDAS","Scikit Learn"],"title":"Junior ML Engineer"}
+{"created_at":"2026-06-13T02:51:15Z","job_id":"JOB-042","preferred_skills":["GitHub"],"required_skills":["postgres ","py","SQL","FastAPI"],"title":"Backend Python Developer"}
+{"created_at":"2026-09-30T09:42:35Z","job_id":"JOB-043","preferred_skills":["sql","Amazon Web Services"],"required_skills":["ReactJS","Javascript","git "],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-06-30T22:56:15Z","job_id":"JOB-044","preferred_skills":["scikit-learn","PostgreSQL","GitHub"],"required_skills":["pandas ","sql ","Data Analysis"],"title":"Data Analyst"}
+{"created_at":"2026-06-27T15:29:34Z","job_id":"JOB-045","preferred_skills":["sql"],"required_skills":["PANDAS","scikit-learn ","ml"],"title":"Junior ML Engineer"}
+{"created_at":"2026-08-22T11:34:49Z","job_id":"JOB-046","preferred_skills":["Pytorch","k8s "],"required_skills":["DOCKER","FastAPI","ml","python "],"title":"Applied AI Engineer"}
+{"created_at":"2026-10-13T01:57:01Z","job_id":"JOB-047","preferred_skills":["GitHub","Docker","aws "],"required_skills":["PostgreSQL","python ","SQL queries","fast api"],"title":"Backend Python Developer"}
+{"created_at":"2026-06-11T05:56:45Z","job_id":"JOB-048","preferred_skills":["git ","docker ","aws "],"required_skills":["machine learning ","Pytorch","Python"],"title":"NLP Engineer"}
+{"created_at":"2026-10-13T23:10:23Z","job_id":"JOB-049","preferred_skills":["git "],"required_skills":["aws ","DOCKER","K8s","py"],"title":"MLOps Engineer"}
+{"created_at":"2026-09-03T03:08:46Z","job_id":"JOB-050","preferred_skills":["docker ","SQL queries","NLP"],"required_skills":["Machine Learning","sklearn","py","Pandas"],"title":"Junior ML Engineer"}
+{"created_at":"2026-08-11T19:14:17Z","job_id":"JOB-051","preferred_skills":["AWS","GitHub","Kubernetes"],"required_skills":["Postgres"," PYTHON","sql ","fast api"],"title":"Backend Python Developer"}
+{"created_at":"2026-07-17T04:54:55Z","job_id":"JOB-052","preferred_skills":["aws ","SQL queries"],"required_skills":["node ","React.js","JS"],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-09-01T11:33:41Z","job_id":"JOB-053","preferred_skills":["git ","pytorch "],"required_skills":["py","Pandas","scikit-learn ","ml"],"title":"Junior ML Engineer"}
+{"created_at":"2026-09-12T04:00:23Z","job_id":"JOB-054","preferred_skills":["postgres ","Natural Language Processing","Amazon Web Services"],"required_skills":[" PYTHON","ml","fastapi ","DOCKER"],"title":"Applied AI Engineer"}
+{"created_at":"2026-10-09T11:14:01Z","job_id":"JOB-055","preferred_skills":["aws ","Git"],"required_skills":["Postgres","SQL queries","fastapi "],"title":"Backend Python Developer"}
+{"created_at":"2026-10-12T02:39:34Z","job_id":"JOB-056","preferred_skills":["ts ","SQL queries"],"required_skills":["Javascript","git ","React.js"],"title":"Full Stack Engineer (Node/React)"}
+{"created_at":"2026-10-16T11:52:08Z","job_id":"JOB-057","preferred_skills":["Postgres","git ","py"],"required_skills":["SQL","Data Analysis","PANDAS"],"title":"Data Analyst"}
+{"created_at":"2026-07-24T16:02:26Z","job_id":"JOB-058","preferred_skills":["Natural Language Processing","Amazon Web Services"],"required_skills":["ml","DOCKER","fastapi "],"title":"Applied AI Engineer"}
+{"created_at":"2026-07-21T03:28:44Z","job_id":"JOB-059","preferred_skills":["PostgreSQL","Natural Language Processing"],"required_skills":["fast api","python ","ml"],"title":"Applied AI Engineer"}
+{"created_at":"2026-07-13T09:45:17Z","job_id":"JOB-060","preferred_skills":["Scikit Learn"],"required_skills":["SQL","pandas ","Analytics"],"title":"Data Analyst"}
