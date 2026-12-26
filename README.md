@@ -11,6 +11,8 @@ resume-matcher-ai/
 │   ├── candidates.jsonl       # 300 candidate profiles
 │   ├── jobs.jsonl             # 60 job postings
 │   └── outcomes.jsonl         # 1,200 unique candidate-job application outcomes
+├── docs/
+│   └── RFC-001-matching-pipeline.md # Week 1 Task 2: two-stage architecture RFC
 ├── src/matcher/
 │   ├── __init__.py
 │   ├── data_gen.py            # Week 1: deterministic synthetic dataset generator
@@ -67,7 +69,7 @@ pytest -v
 - `.env` is gitignored; zero API keys or PII are stored in this repository.
 
 ## 6-Week Roadmap
-- **Week 1:** Repo bootstrap, deterministic synthetic dataset & pytest checks (`feat/w1-repo-bootstrap`)
+- **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
 - **Week 2:** Canonical skill taxonomy & SQL feature pipeline (`src/matcher/taxonomy/`)
 - **Week 3:** Hybrid ranking engine & FastAPI serving (`src/matcher/ranking/`, `src/matcher/api/`)
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
