@@ -17,38 +17,21 @@ Recruiters and fresh graduates distrust opaque scores such as `"64% Match"` with
 ## 1. Two-Stage Architecture Flow & Latency Budget
 
 ```text
-Offline / Write-Time Ingestion
-  Candidate / Job JSON
-        |
-        v
-  [PII Redactor + Taxonomy Normalizer]  (strips names, emails, uni, grad year;
-        |                                maps aliases -> canonical skill IDs)
-        +---> Inverted Skill Index (skill_id -> active job_ids)
-        +---> Vector Index (384-d float32 normalized embeddings, ~7.7 MB for 5k jobs)
-        +---> TF-IDF Fallback Matrix (fit ONLY on chronological Train split)
+Offline / Write-Time Ingestion:
+1. Candidate / Job JSON -> PII Redactor + Taxonomy Normalizer
+2. Outputs: Inverted Skill Index + 384-d float32 Vector Index (~7.7 MB for 5k jobs) + Train-only TF-IDF Fallback Matrix
 
 Online Request: POST /v1/match (p95 SLO: < 150 ms)
-        |
-        v
-  [Validation & Input Guards] (Pydantic v2: <= 20 KB, non-empty, active jobs only)
-        |
-        v
-  [STAGE 1: Fast Candidate Recall] ---------> target: <= 20 ms (hard ceiling < 25 ms)
-     5,000 active jobs -> Top-100 candidates
-     Union of: (a) Inverted skill-index match on required canonical skills
-               (b) Dense ANN / cosine top-K vector recall (catches paraphrases)
-     Filter: drop expired/closed jobs & optional explicit remote/relocation flag
-        |
-        v
-  [STAGE 2: Explainable Re-Ranker] ---------> target: <= 110 ms (hard ceiling < 125 ms)
-     Top-100 -> Calibrated 0-100 scores + attribution + upskilling tip
-     Deterministic blend: required (55%) + preferred (15%) + exp (20%) + text (10%)
-     Hard-Gate Cap: missing_required >= 50% -> max score 45.0 (cap_applied=true)
-     Zero-Required Match -> max score 25.0
-     Upskilling Tip: template built strictly from missing_required (no LLM hallucination)
-        |
-        v
-  [Explainable JSON Response] (score, breakdown, matched/missing, model_version, latency)
+1. Validation & Input Guards (Pydantic v2: <= 20 KB, non-empty, active jobs only)
+2. STAGE 1 - Fast Candidate Recall (target <= 20 ms, hard ceiling < 25 ms):
+- 5,000 active jobs -> Top-100 candidates
+- Union of inverted skill-index lookup (required canonical skills) + ANN/cosine vector recall
+- Filter out expired/closed jobs and optional explicit remote/relocation flag
+3. STAGE 2 - Explainable Re-Ranker (target <= 110 ms, hard ceiling < 125 ms):
+- Top-100 -> Calibrated 0-100 scores + attribution + deterministic upskilling tip
+- Blend: required (55%) + preferred (15%) + experience (20%) + text similarity (10%)
+- Hard-Gate Cap: missing_required >= 50% -> max score 45.0 (cap_applied=true); 0 matched -> max 25.0
+4. Explainable JSON Response (score, breakdown, matched/missing, model_version, latency_ms)
 ```
 
 ### Scale & Memory Footprint (`50,000` candidates / `5,000` active jobs)
@@ -143,10 +126,10 @@ Designed for Week 3 modular FastAPI serving (`src/matcher/api/routes.py` + Pydan
   "missing_preferred": ["kubernetes"],
   "unmapped_skills": [],
   "score_breakdown": {
-    "required_skills": 55.0,
-    "preferred_skills": 7.5,
-    "experience_fit": 15.0,
-    "text_similarity": 6.7
+  "required_skills": 55.0,
+  "preferred_skills": 7.5,
+  "experience_fit": 15.0,
+  "text_similarity": 6.7
   },
   "model_version": "hybrid-v1.0.0",
   "fallback_used": false,
@@ -174,10 +157,10 @@ When a candidate has strong prose overlap (`text_similarity: 8.4`) and full expe
   "missing_preferred": ["kubernetes"],
   "unmapped_skills": ["GraphQL-lite"],
   "score_breakdown": {
-    "required_skills": 18.3,
-    "preferred_skills": 7.5,
-    "experience_fit": 20.0,
-    "text_similarity": 8.4
+  "required_skills": 18.3,
+  "preferred_skills": 7.5,
+  "experience_fit": 20.0,
+  "text_similarity": 8.4
   },
   "model_version": "hybrid-v1.0.0",
   "fallback_used": false,
