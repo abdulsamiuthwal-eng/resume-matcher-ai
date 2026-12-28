@@ -7,10 +7,12 @@ Reproducible, CPU-friendly Python ML repository for the **Placement.pk Applied A
 ```text
 resume-matcher-ai/
 ├── .github/workflows/ci.yml   # Automated pytest + byte-identical regeneration check
-├── data/synthetic/            # Committed deterministic JSONL outputs (seed=42)
-│   ├── candidates.jsonl       # 300 candidate profiles
-│   ├── jobs.jsonl             # 60 job postings
-│   └── outcomes.jsonl         # 1,200 unique candidate-job application outcomes
+├── data/
+│   ├── taxonomy.json          # Week 2 Task 2: 85 canonical skills / 185 aliases
+│   └── synthetic/             # Committed deterministic JSONL outputs (seed=42)
+│       ├── candidates.jsonl   # 300 candidate profiles
+│       ├── jobs.jsonl         # 60 job postings
+│       └── outcomes.jsonl     # 1,200 unique candidate-job application outcomes
 ├── docs/
 │   └── RFC-001-matching-pipeline.md # Week 1 Task 2: two-stage architecture RFC
 ├── sql/
@@ -18,7 +20,8 @@ resume-matcher-ai/
 ├── src/matcher/
 │   ├── __init__.py
 │   ├── data_gen.py            # Week 1: deterministic synthetic dataset generator
-│   ├── taxonomy/              # Week 2: canonical skill normalization
+│   ├── taxonomy/
+│   │   └── normalizer.py      # Week 2: lookaround-safe skill extractor & normalizer
 │   ├── ranking/               # Week 3: hybrid candidate-to-job matcher
 │   ├── safety/                # Week 4: fairness & prompt-injection guardrails
 │   └── api/                   # Week 3: FastAPI routes & Pydantic schemas
@@ -72,7 +75,7 @@ pytest -v
 
 ## 6-Week Roadmap
 - **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
-- **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)) & canonical skill taxonomy (`src/matcher/taxonomy/`)
+- **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)) & canonical skill taxonomy/normalizer ([data/taxonomy.json](data/taxonomy.json), [src/matcher/taxonomy/normalizer.py](src/matcher/taxonomy/normalizer.py))
 - **Week 3:** Hybrid ranking engine & FastAPI serving (`src/matcher/ranking/`, `src/matcher/api/`)
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
 - **Week 5:** Quality, latency & regression tests
