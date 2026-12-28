@@ -86,7 +86,7 @@ pytest -v
 ## 6-Week Roadmap
 - **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
 - **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)), canonical skill taxonomy/normalizer ([data/taxonomy.json](data/taxonomy.json), [src/matcher/taxonomy/normalizer.py](src/matcher/taxonomy/normalizer.py)), and frozen Golden Eval Set v1.0.0 ([docs/GOLDEN-EVAL-SET-SPEC.md](docs/GOLDEN-EVAL-SET-SPEC.md), [data/golden/golden_eval_v1.jsonl](data/golden/golden_eval_v1.jsonl))
-- **Week 3:** Hybrid ranking engine & FastAPI serving (`src/matcher/ranking/`, `src/matcher/api/`)
+- **Week 3:** Config-driven hybrid ranking engine (`hybrid-v1.0.0`, [config/hybrid_matcher.json](config/hybrid_matcher.json), [src/matcher/ranking/hybrid_matcher.py](src/matcher/ranking/hybrid_matcher.py), [docs/HYBRID-BENCHMARK-REPORT.md](docs/HYBRID-BENCHMARK-REPORT.md)) & FastAPI serving (`src/matcher/api/`)
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
 - **Week 5:** Quality, latency & regression tests
 - **Week 6:** Final release & Exit Viva
