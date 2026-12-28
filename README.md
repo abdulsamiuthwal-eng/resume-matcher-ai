@@ -9,12 +9,18 @@ resume-matcher-ai/
 ├── .github/workflows/ci.yml   # Automated pytest + byte-identical regeneration check
 ├── data/
 │   ├── taxonomy.json          # Week 2 Task 2: 85 canonical skills / 185 aliases
+│   ├── golden/                # Week 2 Task 3: frozen 120-pair eval set + SHA-256 lock
+│   │   ├── golden_eval_v1.jsonl
+│   │   └── golden_eval_v1.sha256
 │   └── synthetic/             # Committed deterministic JSONL outputs (seed=42)
 │       ├── candidates.jsonl   # 300 candidate profiles
 │       ├── jobs.jsonl         # 60 job postings
 │       └── outcomes.jsonl     # 1,200 unique candidate-job application outcomes
 ├── docs/
-│   └── RFC-001-matching-pipeline.md # Week 1 Task 2: two-stage architecture RFC
+│   ├── RFC-001-matching-pipeline.md # Week 1 Task 2: two-stage architecture RFC
+│   └── GOLDEN-EVAL-SET-SPEC.md      # Week 2 Task 3: 0-3 rubric & governance spec
+├── scripts/
+│   └── build_golden_eval.py   # Deterministic builder for golden_eval_v1.jsonl
 ├── sql/
 │   └── skill_supply_demand.sql # Week 2 Task 1: fan-out-safe skill supply/demand query
 ├── src/matcher/
@@ -26,7 +32,11 @@ resume-matcher-ai/
 │   ├── safety/                # Week 4: fairness & prompt-injection guardrails
 │   └── api/                   # Week 3: FastAPI routes & Pydantic schemas
 ├── tests/
-│   └── test_data_gen.py       # Determinism, byte-identity, schema & realism tests
+│   ├── test_data_gen.py       # Determinism, byte-identity, schema & realism tests
+│   ├── test_golden_eval.py    # Frozen checksum, slices, hard negatives & anti-leakage
+│   ├── test_normalizer.py     # Lookaround boundary, alias, and edge-case tests
+│   ├── test_rfc_contract.py   # RFC-001 JSON contract & arithmetic checks
+│   └── test_sql_supply_demand.py # SQLite fan-out & zero-match tests
 ├── pyproject.toml             # PEP 621 src/ layout & pytest/ruff configuration
 ├── requirements.txt           # Pinned runtime & test dependencies
 ├── .env.example               # Placeholder configuration only (no secrets)
@@ -75,7 +85,7 @@ pytest -v
 
 ## 6-Week Roadmap
 - **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
-- **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)) & canonical skill taxonomy/normalizer ([data/taxonomy.json](data/taxonomy.json), [src/matcher/taxonomy/normalizer.py](src/matcher/taxonomy/normalizer.py))
+- **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)), canonical skill taxonomy/normalizer ([data/taxonomy.json](data/taxonomy.json), [src/matcher/taxonomy/normalizer.py](src/matcher/taxonomy/normalizer.py)), and frozen Golden Eval Set v1.0.0 ([docs/GOLDEN-EVAL-SET-SPEC.md](docs/GOLDEN-EVAL-SET-SPEC.md), [data/golden/golden_eval_v1.jsonl](data/golden/golden_eval_v1.jsonl))
 - **Week 3:** Hybrid ranking engine & FastAPI serving (`src/matcher/ranking/`, `src/matcher/api/`)
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
 - **Week 5:** Quality, latency & regression tests
