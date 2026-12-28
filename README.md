@@ -13,6 +13,8 @@ resume-matcher-ai/
 │   └── outcomes.jsonl         # 1,200 unique candidate-job application outcomes
 ├── docs/
 │   └── RFC-001-matching-pipeline.md # Week 1 Task 2: two-stage architecture RFC
+├── sql/
+│   └── skill_supply_demand.sql # Week 2 Task 1: fan-out-safe skill supply/demand query
 ├── src/matcher/
 │   ├── __init__.py
 │   ├── data_gen.py            # Week 1: deterministic synthetic dataset generator
@@ -70,7 +72,7 @@ pytest -v
 
 ## 6-Week Roadmap
 - **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
-- **Week 2:** Canonical skill taxonomy & SQL feature pipeline (`src/matcher/taxonomy/`)
+- **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)) & canonical skill taxonomy (`src/matcher/taxonomy/`)
 - **Week 3:** Hybrid ranking engine & FastAPI serving (`src/matcher/ranking/`, `src/matcher/api/`)
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
 - **Week 5:** Quality, latency & regression tests
