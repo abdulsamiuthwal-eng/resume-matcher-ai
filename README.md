@@ -63,6 +63,18 @@ python -m matcher.data_gen --seed 42 --output-dir data/synthetic
 
 # 3. Run the verification test suite
 pytest -v
+
+# 4. Start the FastAPI matching microservice locally (Swagger UI at http://127.0.0.1:8000/docs)
+uvicorn matcher.api.main:app --reload
+```
+
+### FastAPI Endpoints (`src/matcher/api/main.py`)
+- `GET /healthz` → `{"status": "ok", "model_version": "hybrid-v1.0.0"}`
+- `POST /api/v1/match` → strict Pydantic v2 validation (`<= 100` skills, `<= 50,000` chars, `422` on malformed/oversized input):
+```bash
+curl -X POST http://127.0.0.1:8000/api/v1/match \
+  -H "Content-Type: application/json" \
+  -d '{"candidate_resume":"BSCS grad skilled in Python, SQL, FastAPI, Git, and Pytest.","candidate_years_exp":1.5,"job_title":"Junior AI Engineer","required_skills":["python","fastapi","sql","docker"],"preferred_skills":["pytest","redis"]}'
 ```
 
 ## Synthetic Dataset Summary (`seed=42`)
@@ -86,7 +98,7 @@ pytest -v
 ## 6-Week Roadmap
 - **Week 1:** Repo bootstrap & synthetic dataset (`feat/w1-repo-bootstrap`, PR #1 merged) · Engineering RFC ([docs/RFC-001-matching-pipeline.md](docs/RFC-001-matching-pipeline.md))
 - **Week 2:** SQL skill supply/demand analytics ([sql/skill_supply_demand.sql](sql/skill_supply_demand.sql)), canonical skill taxonomy/normalizer ([data/taxonomy.json](data/taxonomy.json), [src/matcher/taxonomy/normalizer.py](src/matcher/taxonomy/normalizer.py)), and frozen Golden Eval Set v1.0.0 ([docs/GOLDEN-EVAL-SET-SPEC.md](docs/GOLDEN-EVAL-SET-SPEC.md), [data/golden/golden_eval_v1.jsonl](data/golden/golden_eval_v1.jsonl))
-- **Week 3:** Config-driven hybrid ranking engine (`hybrid-v1.0.0`, [config/hybrid_matcher.json](config/hybrid_matcher.json), [src/matcher/ranking/hybrid_matcher.py](src/matcher/ranking/hybrid_matcher.py), [docs/HYBRID-BENCHMARK-REPORT.md](docs/HYBRID-BENCHMARK-REPORT.md)), transparent skill-match & gap scorer ([src/matcher/ranking/skill_gap_scorer.py](src/matcher/ranking/skill_gap_scorer.py)), & FastAPI serving (`src/matcher/api/`)
+- **Week 3:** Config-driven hybrid ranking engine (`hybrid-v1.0.0`, [config/hybrid_matcher.json](config/hybrid_matcher.json), [src/matcher/ranking/hybrid_matcher.py](src/matcher/ranking/hybrid_matcher.py), [docs/HYBRID-BENCHMARK-REPORT.md](docs/HYBRID-BENCHMARK-REPORT.md)), transparent skill-match & gap scorer ([src/matcher/ranking/skill_gap_scorer.py](src/matcher/ranking/skill_gap_scorer.py)), & FastAPI microservice ([src/matcher/api/main.py](src/matcher/api/main.py), [tests/test_api.py](tests/test_api.py))
 - **Week 4:** Fairness audits & prompt-injection guardrails (`src/matcher/safety/`)
 - **Week 5:** Quality, latency & regression tests
 - **Week 6:** Final release & Exit Viva
