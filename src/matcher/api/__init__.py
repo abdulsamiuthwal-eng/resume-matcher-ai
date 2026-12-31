@@ -1,1 +1,5 @@
-"""Week 3 placeholder: FastAPI routes and Pydantic request/response schemas."""
+"""Week 3 FastAPI microservice package."""
+
+from matcher.api.main import HealthResponse, MatchRequest, MatchResponse, app
+
+__all__ = ["HealthResponse", "MatchRequest", "MatchResponse", "app"]
